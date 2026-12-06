@@ -17,7 +17,7 @@
    RECIPIENT
 ========================================================= */
 
-const RECIPIENT_NAME = "Misses Bhavika Vipul Jha";
+const RECIPIENT_NAME = "Mrs. Bhavika Vipul Jha";
 
 
 /* =========================================================
