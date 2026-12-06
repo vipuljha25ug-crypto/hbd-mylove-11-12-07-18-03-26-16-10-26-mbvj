@@ -1403,3 +1403,26 @@ replayButton.addEventListener(
 
     }
 );
+// --- SLIDESHOW LOGIC ---
+const slideshowContainer = document.getElementById("photoSlideshow");
+const totalPhotos = 15; // IMPORTANT: Change this to your actual number of photos
+const timePerPhoto = 2500; // 2500ms = 2.5 seconds per photo
+
+let currentPhotoIndex = 0;
+let slideImages = [];
+
+// Create the image elements
+for (let i = 1; i <= totalPhotos; i++) {
+    let img = document.createElement("img");
+    img.src = `photos/${i}.jpg`; // Looks for photos/1.jpg, photos/2.jpg, etc.
+    if (i === 1) img.classList.add("active"); // Make the first one visible
+    slideshowContainer.appendChild(img);
+    slideImages.push(img);
+}
+
+// Start the loop
+setInterval(() => {
+    slideImages[currentPhotoIndex].classList.remove("active");
+    currentPhotoIndex = (currentPhotoIndex + 1) % totalPhotos;
+    slideImages[currentPhotoIndex].classList.add("active");
+}, timePerPhoto);
