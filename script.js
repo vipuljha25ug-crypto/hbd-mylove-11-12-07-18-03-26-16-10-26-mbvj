@@ -1,6 +1,6 @@
 /* =========================================================
    BIRTHDAY SURPRISE WEBSITE
-   Made with ❤️ by JEET BANERJEE
+   Made with ❤️ Vipul Jha
 
    =========================================================
 
@@ -17,7 +17,7 @@
    RECIPIENT
 ========================================================= */
 
-const RECIPIENT_NAME = "__________";
+const RECIPIENT_NAME = "Misses Bhavika Vipul Jha";
 
 
 /* =========================================================
@@ -1404,25 +1404,32 @@ replayButton.addEventListener(
     }
 );
 // --- SLIDESHOW LOGIC ---
-const slideshowContainer = document.getElementById("photoSlideshow");
-const totalPhotos = 15; // IMPORTANT: Change this to your actual number of photos
-const timePerPhoto = 2500; // 2500ms = 2.5 seconds per photo
+window.addEventListener('load', () => {
+    const slideshowContainer = document.getElementById("photoSlideshow");
+    
+    // If the container isn't found, stop and don't throw an error
+    if (!slideshowContainer) {
+        console.error("Could not find the photoSlideshow container in HTML!");
+        return; 
+    }
 
-let currentPhotoIndex = 0;
-let slideImages = [];
+    const totalPhotos = 15; 
+    const timePerPhoto = 2500; 
 
-// Create the image elements
-for (let i = 1; i <= totalPhotos; i++) {
-    let img = document.createElement("img");
-    img.src = `photos/${i}.jpg`; // Looks for photos/1.jpg, photos/2.jpg, etc.
-    if (i === 1) img.classList.add("active"); // Make the first one visible
-    slideshowContainer.appendChild(img);
-    slideImages.push(img);
-}
+    let currentPhotoIndex = 0;
+    let slideImages = [];
 
-// Start the loop
-setInterval(() => {
-    slideImages[currentPhotoIndex].classList.remove("active");
-    currentPhotoIndex = (currentPhotoIndex + 1) % totalPhotos;
-    slideImages[currentPhotoIndex].classList.add("active");
-}, timePerPhoto);
+    for (let i = 1; i <= totalPhotos; i++) {
+        let img = document.createElement("img");
+        img.src = `photos/${i}.jpg`; 
+        if (i === 1) img.classList.add("active"); 
+        slideshowContainer.appendChild(img);
+        slideImages.push(img);
+    }
+
+    setInterval(() => {
+        slideImages[currentPhotoIndex].classList.remove("active");
+        currentPhotoIndex = (currentPhotoIndex + 1) % totalPhotos;
+        slideImages[currentPhotoIndex].classList.add("active");
+    }, timePerPhoto);
+});
