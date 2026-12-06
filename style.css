@@ -732,3 +732,28 @@ body::before {
     .final-content h1 { font-size: 60px; }
     .final-message { font-size: 14px; }
 }
+/* --- DEFINITIVE SLIDESHOW STYLES --- */
+.slideshow-container {
+    display: block;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.slideshow-container img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* This keeps the whole photo visible without cropping */
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+}
+
+.slideshow-container img.active {
+    opacity: 1;
+    z-index: 2;
+}
