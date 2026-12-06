@@ -17,7 +17,7 @@
    RECIPIENT
 ========================================================= */
 
-const RECIPIENT_NAME = "Misses Bhavika Vipul Jha";
+const RECIPIENT_NAME = "Mrs. Bhavika Vipul Jha";
 
 
 /* =========================================================
@@ -1403,36 +1403,7 @@ replayButton.addEventListener(
 
     }
 );
-// --- SLIDESHOW LOGIC ---
-window.addEventListener('load', () => {
-    const slideshowContainer = document.getElementById("photoSlideshow");
-    
-    // If the container isn't found, stop and don't throw an error
-    if (!slideshowContainer) {
-        console.error("Could not find the photoSlideshow container in HTML!");
-        return; 
-    }
 
-    const totalPhotos = 15; 
-    const timePerPhoto = 2500; 
-
-    let currentPhotoIndex = 0;
-    let slideImages = [];
-
-    for (let i = 1; i <= totalPhotos; i++) {
-        let img = document.createElement("img");
-        img.src = `photos/${i}.jpg`; 
-        if (i === 1) img.classList.add("active"); 
-        slideshowContainer.appendChild(img);
-        slideImages.push(img);
-    }
-
-    setInterval(() => {
-        slideImages[currentPhotoIndex].classList.remove("active");
-        currentPhotoIndex = (currentPhotoIndex + 1) % totalPhotos;
-        slideImages[currentPhotoIndex].classList.add("active");
-    }, timePerPhoto);
-});
 // --- COLLAGE LOGIC ---
 window.addEventListener('load', () => {
     const slideshowContainer = document.getElementById("photoSlideshow");

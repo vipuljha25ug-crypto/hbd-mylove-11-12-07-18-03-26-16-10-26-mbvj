@@ -732,23 +732,15 @@ body::before {
     .final-content h1 { font-size: 60px; }
     .final-message { font-size: 14px; }
 }
-/* --- 15 PHOTO COLLAGE GRID --- */
-.photo-reveal {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: center !important;
-}
-
+/* --- FORCE 15 PHOTO GRID COLLAGE --- */
 .photo-frame {
     position: relative !important;
     width: 100% !important;
-    max-width: 500px !important; /* Wider to fit the grid nicely */
-    aspect-ratio: 1 / 1 !important; /* Makes the frame a perfect square */
+    max-width: 500px !important; /* Perfect square size */
+    aspect-ratio: 1 / 1 !important; 
     margin: 0 auto 20px auto !important;
-    padding: 6px !important;
+    padding: 8px !important;
     border-radius: 22px !important;
-    overflow: hidden !important;
     background: linear-gradient(135deg, #ff3f91, #cf2aff, #ff75bd, #ff3f91) !important;
     background-size: 300% 300% !important;
     box-shadow: 0 0 35px rgba(255,60,160,.55), 0 30px 80px rgba(0,0,0,.55) !important;
@@ -757,17 +749,18 @@ body::before {
 .slideshow-container {
     display: grid !important;
     grid-template-columns: repeat(3, 1fr) !important; /* 3 columns */
-    gap: 4px !important; /* Space between photos */
+    gap: 6px !important; /* Space between photos */
     width: 100% !important;
     height: 100% !important;
-    overflow: hidden !important;
-    border-radius: 16px !important;
     background: #08030d !important;
+    border-radius: 16px !important;
+    overflow: hidden !important;
 }
 
 .slideshow-container img {
     width: 100% !important;
     height: 100% !important;
-    object-fit: cover !important; /* Fills each little square perfectly */
-    border-radius: 4px !important;
+    object-fit: cover !important; /* Fills each square perfectly */
+    position: relative !important; /* Forces images OUT of the stacked deck */
+    opacity: 1 !important; /* Forces all images to be visible */
 }
