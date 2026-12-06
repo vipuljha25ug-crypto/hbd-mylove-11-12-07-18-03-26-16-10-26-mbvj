@@ -17,7 +17,7 @@
    RECIPIENT
 ========================================================= */
 
-const RECIPIENT_NAME = "Mrs. Bhavika Vipul Jha";
+const RECIPIENT_NAME = "Misses Bhavika Vipul Jha";
 
 
 /* =========================================================
@@ -1427,10 +1427,17 @@ window.addEventListener('load', () => {
         slideImages.push(img);
     }
 
-    // --- COLLAGE LOGIC ---
+    setInterval(() => {
+        slideImages[currentPhotoIndex].classList.remove("active");
+        currentPhotoIndex = (currentPhotoIndex + 1) % totalPhotos;
+        slideImages[currentPhotoIndex].classList.add("active");
+    }, timePerPhoto);
+});
+// --- COLLAGE LOGIC ---
 window.addEventListener('load', () => {
     const slideshowContainer = document.getElementById("photoSlideshow");
     
+    // If the container doesn't exist on this page, just stop
     if (!slideshowContainer) return; 
 
     const totalPhotos = 15; 
