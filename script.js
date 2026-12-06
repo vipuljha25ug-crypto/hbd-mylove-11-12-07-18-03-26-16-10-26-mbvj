@@ -1427,9 +1427,18 @@ window.addEventListener('load', () => {
         slideImages.push(img);
     }
 
-    setInterval(() => {
-        slideImages[currentPhotoIndex].classList.remove("active");
-        currentPhotoIndex = (currentPhotoIndex + 1) % totalPhotos;
-        slideImages[currentPhotoIndex].classList.add("active");
-    }, timePerPhoto);
+    // --- COLLAGE LOGIC ---
+window.addEventListener('load', () => {
+    const slideshowContainer = document.getElementById("photoSlideshow");
+    
+    if (!slideshowContainer) return; 
+
+    const totalPhotos = 15; 
+
+    // Load all images at once into the grid
+    for (let i = 1; i <= totalPhotos; i++) {
+        let img = document.createElement("img");
+        img.src = `photos/${i}.jpg`; 
+        slideshowContainer.appendChild(img);
+    }
 });

@@ -732,19 +732,19 @@ body::before {
     .final-content h1 { font-size: 60px; }
     .final-message { font-size: 14px; }
 }
-/* --- THE PERFECT CENTERED SLIDESHOW --- */
+/* --- 15 PHOTO COLLAGE GRID --- */
 .photo-reveal {
     display: flex !important;
     flex-direction: column !important;
-    align-items: center !important; /* Forces everything to center */
+    align-items: center !important;
     justify-content: center !important;
 }
 
 .photo-frame {
     position: relative !important;
     width: 100% !important;
-    max-width: 320px !important; /* Perfect width for a phone photo */
-    aspect-ratio: 9 / 16 !important; /* Tall phone shape */
+    max-width: 500px !important; /* Wider to fit the grid nicely */
+    aspect-ratio: 1 / 1 !important; /* Makes the frame a perfect square */
     margin: 0 auto 20px auto !important;
     padding: 6px !important;
     border-radius: 22px !important;
@@ -755,27 +755,19 @@ body::before {
 }
 
 .slideshow-container {
-    display: block !important;
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important; /* 3 columns */
+    gap: 4px !important; /* Space between photos */
     width: 100% !important;
     height: 100% !important;
-    position: relative !important;
     overflow: hidden !important;
     border-radius: 16px !important;
     background: #08030d !important;
 }
 
 .slideshow-container img {
-    position: absolute !important;
-    top: 0 !important;
-    left: 0 !important;
     width: 100% !important;
     height: 100% !important;
-    object-fit: contain !important; /* Shows the ENTIRE photo without cropping */
-    opacity: 0;
-    transition: opacity 1s ease-in-out;
-}
-
-.slideshow-container img.active {
-    opacity: 1 !important;
-    z-index: 2 !important;
+    object-fit: cover !important; /* Fills each little square perfectly */
+    border-radius: 4px !important;
 }
