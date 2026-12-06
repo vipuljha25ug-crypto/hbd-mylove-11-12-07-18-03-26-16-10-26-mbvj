@@ -732,14 +732,29 @@ body::before {
     .final-content h1 { font-size: 60px; }
     .final-message { font-size: 14px; }
 }
-/* --- WIDE SCREEN GRID COLLAGE --- */
+/* --- PERFECT 5x3 GRID OVERRIDE --- */
+.photo-reveal {
+    position: absolute !important;
+    left: 50% !important;
+    top: 50% !important;
+    transform: translate(-50%, -50%) scale(1) !important;
+    width: 95vw !important; 
+    max-width: 1000px !important; 
+    opacity: 1 !important;
+    visibility: visible !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
 .photo-frame {
     position: relative !important;
-    width: 95% !important; /* Takes up almost the whole screen width */
-    max-width: 1100px !important; /* Limits it so it doesn't get too crazy on huge monitors */
-    height: auto !important; /* Grows to fit all 3 rows */
-    margin: 0 auto 20px auto !important;
-    padding: 10px !important;
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: auto !important; /* Kills the template's tall aspect ratio */
+    margin: 0 auto 15px auto !important;
+    padding: 8px !important;
     border-radius: 22px !important;
     background: linear-gradient(135deg, #ff3f91, #cf2aff, #ff75bd, #ff3f91) !important;
     background-size: 300% 300% !important;
@@ -748,22 +763,25 @@ body::before {
 
 .slideshow-container {
     display: grid !important;
-    grid-template-columns: repeat(5, 1fr) !important; /* 5 photos per row! */
-    gap: 8px !important; /* Space between photos */
+    grid-template-columns: repeat(5, 1fr) !important; /* Exactly 5 columns */
+    gap: 6px !important;
     width: 100% !important;
-    height: auto !important;
+    height: auto !important; 
+    border-radius: 16px !important;
+    overflow: hidden !important;
+    background: #08030d !important;
 }
 
 .slideshow-container img {
     width: 100% !important;
-    aspect-ratio: 1 / 1 !important; /* Makes every photo a perfect square */
-    object-fit: cover !important; /* Fills the square without stretching */
-    position: static !important; 
-    opacity: 1 !important; 
-    border-radius: 6px !important;
+    aspect-ratio: 1 / 1 !important; /* Perfect squares */
+    object-fit: cover !important;
+    border-radius: 4px !important;
+    position: static !important;
+    opacity: 1 !important;
 }
 
-/* Keep it 3 columns on mobile phones so the photos aren't tiny */
+/* Make it 3 columns on mobile phones so the photos aren't tiny */
 @media (max-width: 800px) {
     .slideshow-container {
         grid-template-columns: repeat(3, 1fr) !important;

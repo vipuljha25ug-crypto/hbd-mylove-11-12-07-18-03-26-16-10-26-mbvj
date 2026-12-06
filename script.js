@@ -1403,29 +1403,14 @@ replayButton.addEventListener(
 
     }
 );
-
-// --- BULLETPROOF COLLAGE LOGIC (5 COLUMNS) ---
+// --- CLEAN COLLAGE LOGIC ---
 window.addEventListener('load', () => {
     const container = document.getElementById("photoSlideshow");
     if (!container) return;
 
-    // Force the 5-column grid
-    container.style.display = 'grid';
-    container.style.gridTemplateColumns = 'repeat(auto-fit, minmax(120px, 1fr))'; // Auto-adapts to screen size!
-    container.style.gap = '8px';
-
-    // Load the 15 images
     for (let i = 1; i <= 15; i++) {
         let img = document.createElement("img");
         img.src = `photos/${i}.jpg`;
-        
-        // Force perfect squares
-        img.style.width = '100%';
-        img.style.aspectRatio = '1 / 1'; 
-        img.style.objectFit = 'cover';
-        img.style.position = 'static'; 
-        img.style.opacity = '1';       
-        
         container.appendChild(img);
     }
 });
