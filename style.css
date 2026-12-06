@@ -732,13 +732,14 @@ body::before {
     .final-content h1 { font-size: 60px; }
     .final-message { font-size: 14px; }
 }
-/* --- ABSOLUTE FINAL SLIDESHOW CSS --- */
+/* --- PERFECT PORTRAIT SLIDESHOW CSS --- */
 .photo-frame {
     position: relative !important;
     width: 100% !important;
-    max-width: 700px !important; /* Limits the size on desktop */
+    max-width: 400px !important; /* Makes the frame narrower */
+    max-height: 60vh !important; /* Prevents it from taking up the whole screen */
+    aspect-ratio: 4 / 5 !important; /* Portrait shape for phone photos */
     margin: 0 auto !important;
-    aspect-ratio: 3 / 2 !important; /* Keeps the frame horizontal */
     padding: 7px !important;
     border-radius: 22px !important;
     overflow: hidden !important;
@@ -763,7 +764,7 @@ body::before {
     left: 0 !important;
     width: 100% !important;
     height: 100% !important;
-    object-fit: contain !important; /* Forces the WHOLE image to fit */
+    object-fit: cover !important; 
     opacity: 0;
     transition: opacity 1s ease-in-out;
 }
