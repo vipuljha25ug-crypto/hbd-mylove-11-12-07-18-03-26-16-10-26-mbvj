@@ -732,15 +732,21 @@ body::before {
     .final-content h1 { font-size: 60px; }
     .final-message { font-size: 14px; }
 }
-/* --- PERFECT PORTRAIT SLIDESHOW CSS --- */
+/* --- THE PERFECT CENTERED SLIDESHOW --- */
+.photo-reveal {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important; /* Forces everything to center */
+    justify-content: center !important;
+}
+
 .photo-frame {
     position: relative !important;
     width: 100% !important;
-    max-width: 400px !important; /* Makes the frame narrower */
-    max-height: 60vh !important; /* Prevents it from taking up the whole screen */
-    aspect-ratio: 4 / 5 !important; /* Portrait shape for phone photos */
-    margin: 0 auto !important;
-    padding: 7px !important;
+    max-width: 320px !important; /* Perfect width for a phone photo */
+    aspect-ratio: 9 / 16 !important; /* Tall phone shape */
+    margin: 0 auto 20px auto !important;
+    padding: 6px !important;
     border-radius: 22px !important;
     overflow: hidden !important;
     background: linear-gradient(135deg, #ff3f91, #cf2aff, #ff75bd, #ff3f91) !important;
@@ -764,7 +770,7 @@ body::before {
     left: 0 !important;
     width: 100% !important;
     height: 100% !important;
-    object-fit: cover !important; 
+    object-fit: contain !important; /* Shows the ENTIRE photo without cropping */
     opacity: 0;
     transition: opacity 1s ease-in-out;
 }
