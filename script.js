@@ -1404,31 +1404,27 @@ replayButton.addEventListener(
     }
 );
 
-// --- BULLETPROOF COLLAGE LOGIC ---
+// --- BULLETPROOF COLLAGE LOGIC (5 COLUMNS) ---
 window.addEventListener('load', () => {
     const container = document.getElementById("photoSlideshow");
     if (!container) return;
 
-    // 1. Force the container to be a grid
+    // Force the 5-column grid
     container.style.display = 'grid';
-    container.style.gridTemplateColumns = 'repeat(3, 1fr)';
-    container.style.gap = '6px';
-    container.style.width = '100%';
-    container.style.height = '100%';
-    container.style.borderRadius = '16px';
-    container.style.overflow = 'hidden';
+    container.style.gridTemplateColumns = 'repeat(auto-fit, minmax(120px, 1fr))'; // Auto-adapts to screen size!
+    container.style.gap = '8px';
 
-    // 2. Load the 15 images
+    // Load the 15 images
     for (let i = 1; i <= 15; i++) {
         let img = document.createElement("img");
         img.src = `photos/${i}.jpg`;
         
-        // 3. Force the image styles (overrides the old CSS)
+        // Force perfect squares
         img.style.width = '100%';
-        img.style.height = '100%';
+        img.style.aspectRatio = '1 / 1'; 
         img.style.objectFit = 'cover';
-        img.style.position = 'static'; // Stops them from stacking on top of each other
-        img.style.opacity = '1';       // Forces them all to be visible
+        img.style.position = 'static'; 
+        img.style.opacity = '1';       
         
         container.appendChild(img);
     }
