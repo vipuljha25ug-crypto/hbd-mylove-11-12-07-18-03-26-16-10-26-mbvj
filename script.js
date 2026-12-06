@@ -1404,19 +1404,32 @@ replayButton.addEventListener(
     }
 );
 
-// --- COLLAGE LOGIC ---
+// --- BULLETPROOF COLLAGE LOGIC ---
 window.addEventListener('load', () => {
-    const slideshowContainer = document.getElementById("photoSlideshow");
-    
-    // If the container doesn't exist on this page, just stop
-    if (!slideshowContainer) return; 
+    const container = document.getElementById("photoSlideshow");
+    if (!container) return;
 
-    const totalPhotos = 15; 
+    // 1. Force the container to be a grid
+    container.style.display = 'grid';
+    container.style.gridTemplateColumns = 'repeat(3, 1fr)';
+    container.style.gap = '6px';
+    container.style.width = '100%';
+    container.style.height = '100%';
+    container.style.borderRadius = '16px';
+    container.style.overflow = 'hidden';
 
-    // Load all images at once into the grid
-    for (let i = 1; i <= totalPhotos; i++) {
+    // 2. Load the 15 images
+    for (let i = 1; i <= 15; i++) {
         let img = document.createElement("img");
-        img.src = `photos/${i}.jpg`; 
-        slideshowContainer.appendChild(img);
+        img.src = `photos/${i}.jpg`;
+        
+        // 3. Force the image styles (overrides the old CSS)
+        img.style.width = '100%';
+        img.style.height = '100%';
+        img.style.objectFit = 'cover';
+        img.style.position = 'static'; // Stops them from stacking on top of each other
+        img.style.opacity = '1';       // Forces them all to be visible
+        
+        container.appendChild(img);
     }
 });
