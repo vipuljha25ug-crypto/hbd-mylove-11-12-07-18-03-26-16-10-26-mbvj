@@ -732,58 +732,49 @@ body::before {
     .final-content h1 { font-size: 60px; }
     .final-message { font-size: 14px; }
 }
-/* --- PERFECT 5x3 GRID OVERRIDE --- */
-.photo-reveal {
-    position: absolute !important;
-    left: 50% !important;
-    top: 50% !important;
-    transform: translate(-50%, -50%) scale(1) !important;
-    width: 95vw !important; 
-    max-width: 1000px !important; 
-    opacity: 1 !important;
-    visibility: visible !important;
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: center !important;
+/* --- ULTIMATE 5x3 GRID OVERRIDE --- */
+
+/* 1. Force the parent container to behave */
+#photoReveal {
+    width: 95vw !important;
+    max-width: 1000px !important;
 }
 
+/* 2. Force the glowing frame to shrink-wrap the grid */
 .photo-frame {
-    position: relative !important;
-    width: 100% !important;
     height: auto !important;
-    aspect-ratio: auto !important; /* Kills the template's tall aspect ratio */
-    margin: 0 auto 15px auto !important;
+    aspect-ratio: auto !important; 
     padding: 8px !important;
-    border-radius: 22px !important;
-    background: linear-gradient(135deg, #ff3f91, #cf2aff, #ff75bd, #ff3f91) !important;
-    background-size: 300% 300% !important;
-    box-shadow: 0 0 35px rgba(255,60,160,.55), 0 30px 80px rgba(0,0,0,.55) !important;
+    margin: 0 auto 20px auto !important;
 }
 
-.slideshow-container {
+/* 3. Force the grid layout (Overrides everything) */
+#photoSlideshow {
     display: grid !important;
-    grid-template-columns: repeat(5, 1fr) !important; /* Exactly 5 columns */
+    grid-template-columns: repeat(5, 1fr) !important; 
     gap: 6px !important;
     width: 100% !important;
-    height: auto !important; 
+    height: auto !important;
+    background: #08030d !important;
     border-radius: 16px !important;
     overflow: hidden !important;
-    background: #08030d !important;
 }
 
-.slideshow-container img {
+/* 4. Force the images to be perfect squares */
+#photoSlideshow img {
     width: 100% !important;
-    aspect-ratio: 1 / 1 !important; /* Perfect squares */
+    height: auto !important;
+    aspect-ratio: 1 / 1 !important; 
     object-fit: cover !important;
+    position: relative !important; /* Kills the template's absolute stacking */
+    opacity: 1 !important; /* Forces all to show */
     border-radius: 4px !important;
-    position: static !important;
-    opacity: 1 !important;
+    transform: none !important; /* Kills any template animations */
 }
 
-/* Make it 3 columns on mobile phones so the photos aren't tiny */
+/* Make it 3 columns on mobile phones */
 @media (max-width: 800px) {
-    .slideshow-container {
+    #photoSlideshow {
         grid-template-columns: repeat(3, 1fr) !important;
     }
 }
