@@ -732,32 +732,36 @@ body::before {
     .final-content h1 { font-size: 60px; }
     .final-message { font-size: 14px; }
 }
-/* --- WIDE GRID WITH TOP FIX --- */
+/* --- PERFECTLY FITTING RESPONSIVE GRID --- */
 #photoReveal {
-    width: 95vw !important;
-    max-width: 900px !important; /* Stretches it much wider to the sides */
     position: absolute !important;
+    top: 50% !important;
     left: 50% !important;
-    top: 50% !important; 
-    transform: translate(-50%, -47%) !important; /* Pushes it down slightly so the top isn't cut off */
+    transform: translate(-50%, -50%) !important; /* Perfectly centered */
+    width: 95vw !important;
+    max-width: 1000px !important;
+    max-height: 95vh !important; /* Never taller than screen */
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
     justify-content: center !important;
-    gap: 8px !important;
+    gap: 10px !important; /* Space between grid, text, and button */
 }
 
 .photo-frame {
+    width: 100% !important;
+    /* THIS is the magic line: limits the width based on screen height */
+    max-width: min(900px, 85vh) !important; 
     height: auto !important;
-    aspect-ratio: auto !important; 
+    aspect-ratio: auto !important;
     padding: 6px !important;
     margin: 0 !important;
 }
 
 #photoSlideshow {
     display: grid !important;
-    grid-template-columns: repeat(5, 1fr) !important; 
-    gap: 4px !important; 
+    grid-template-columns: repeat(5, 1fr) !important;
+    gap: 4px !important;
     width: 100% !important;
     height: auto !important;
     background: #08030d !important;
@@ -768,23 +772,24 @@ body::before {
 #photoSlideshow img {
     width: 100% !important;
     height: auto !important;
-    aspect-ratio: 1 / 1 !important; 
+    aspect-ratio: 1 / 1 !important;
     object-fit: cover !important;
-    position: relative !important; 
-    opacity: 1 !important; 
     border-radius: 4px !important;
-    transform: none !important; 
+    position: relative !important;
+    opacity: 1 !important;
 }
 
-/* Tighten the text spacing */
+/* Tighten the text so it doesn't push the button down */
 .photo-reveal h3 {
     margin: 5px 0 !important;
+    font-size: clamp(18px, 3vw, 24px) !important;
 }
 .photo-reveal p {
-    margin-bottom: 5px !important;
+    margin: 0 0 5px 0 !important;
+    font-size: clamp(12px, 2vw, 16px) !important;
 }
 
-/* Ensure button is visible */
+/* Ensure button is visible and doesn't get pushed off */
 .photo-reveal .primary-button {
     display: block !important;
     visibility: visible !important;
@@ -792,7 +797,7 @@ body::before {
     margin-top: 5px !important;
 }
 
-/* Keep it 3 columns on mobile phones */
+/* 3 columns on mobile phones */
 @media (max-width: 800px) {
     #photoSlideshow {
         grid-template-columns: repeat(3, 1fr) !important;
