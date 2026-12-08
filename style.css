@@ -803,3 +803,48 @@ body::before {
         grid-template-columns: repeat(3, 1fr) !important;
     }
 }
+
+/* --- FIX FINAL SCREEN TO FIT ON DESKTOP --- */
+.final-content {
+    max-height: 100vh !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 8px !important; /* Reduces the space between elements */
+    padding: 15px !important;
+}
+
+.final-heart {
+    font-size: 45px !important; /* Smaller bouncing heart */
+    margin-bottom: 0 !important;
+}
+
+.final-content h1 {
+    font-size: clamp(40px, 6vw, 75px) !important; /* Smaller name text */
+    margin-bottom: 10px !important;
+    line-height: 1.1 !important;
+}
+
+.final-message {
+    font-size: clamp(14px, 2vw, 18px) !important; /* Smaller paragraph text */
+    margin-bottom: 10px !important;
+    line-height: 1.4 !important;
+}
+
+.final-love {
+    margin-bottom: 8px !important;
+}
+
+.final-credit {
+    margin-bottom: 15px !important;
+}
+
+/* Ensure the See Again button is forced to show */
+.outline-button {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    margin-top: 5px !important;
+    padding: 10px 20px !important;
+}
