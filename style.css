@@ -804,47 +804,29 @@ body::before {
     }
 }
 
-/* --- FIX FINAL SCREEN TO FIT ON DESKTOP --- */
+/* --- SHRINK FINAL SCREEN TO FIT --- */
 .final-content {
-    max-height: 100vh !important;
+    /* This shrinks the whole block to 70% of its size so it fits! */
+    transform: scale(0.7) !important; 
+    transform-origin: center center !important;
     display: flex !important;
     flex-direction: column !important;
-    justify-content: center !important;
     align-items: center !important;
-    gap: 8px !important; /* Reduces the space between elements */
-    padding: 15px !important;
+    justify-content: center !important;
+    width: 100% !important;
+    max-width: 800px !important;
 }
 
+/* Force the heart to show */
 .final-heart {
-    font-size: 45px !important; /* Smaller bouncing heart */
+    display: block !important;
     margin-bottom: 0 !important;
 }
 
-.final-content h1 {
-    font-size: clamp(40px, 6vw, 75px) !important; /* Smaller name text */
-    margin-bottom: 10px !important;
-    line-height: 1.1 !important;
-}
-
-.final-message {
-    font-size: clamp(14px, 2vw, 18px) !important; /* Smaller paragraph text */
-    margin-bottom: 10px !important;
-    line-height: 1.4 !important;
-}
-
-.final-love {
-    margin-bottom: 8px !important;
-}
-
-.final-credit {
-    margin-bottom: 15px !important;
-}
-
-/* Ensure the See Again button is forced to show */
+/* Force the button to show */
 .outline-button {
-    display: block !important;
+    display: inline-block !important;
     visibility: visible !important;
     opacity: 1 !important;
-    margin-top: 5px !important;
-    padding: 10px 20px !important;
+    margin-top: 10px !important;
 }
