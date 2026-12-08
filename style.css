@@ -850,23 +850,20 @@ body::before {
     padding: 10px 20px !important;
     font-size: 14px !important;
 }
-/* --- SHINCHAN CORNER GIFS --- */
+/* --- SHINCHAN CORNER POSITIONS --- */
 .shinchan-gif {
-    position: fixed !important;
-    width: 110px !important; 
+    position: fixed !important; /* FIXED attaches to the screen, not the text */
+    width: 90px !important; 
     z-index: 9999 !important; 
-    pointer-events: none !important; /* Lets clicks pass through to buttons */
-    filter: drop-shadow(0px 0px 15px rgba(255, 60, 160, 0.5)) !important;
-    
-    /* Hidden by default until the button is clicked */
-    display: none !important; 
+    pointer-events: none !important; 
+    opacity: 0.9 !important;
 }
 
-/* Positions */
-.top-left { top: 15px !important; left: 15px !important; }
-.top-right { top: 15px !important; right: 15px !important; }
-.bottom-left { bottom: 15px !important; left: 15px !important; }
-.bottom-right { bottom: 15px !important; right: 15px !important; }
+/* Position them in different corners */
+.pos-bottom-left { bottom: 20px !important; left: 20px !important; }
+.pos-bottom-right { bottom: 20px !important; right: 20px !important; }
+.pos-top-right { top: 20px !important; right: 20px !important; }
+.pos-top-left { top: 20px !important; left: 20px !important; }
 
 /* Make them smaller on mobile phones */
 @media (max-width: 800px) {
