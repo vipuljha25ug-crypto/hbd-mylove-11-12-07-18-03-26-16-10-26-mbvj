@@ -732,27 +732,38 @@ body::before {
     .final-content h1 { font-size: 60px; }
     .final-message { font-size: 14px; }
 }
-/* --- ULTIMATE 5x3 GRID OVERRIDE --- */
+/* --- PERFECTLY FITTING GRID (WITH BUTTON) --- */
 
-/* 1. Force the parent container to behave */
+/* 1. Center the whole container and force it to fit on screen */
 #photoReveal {
     width: 95vw !important;
-    max-width: 1000px !important;
+    max-width: 650px !important; /* Shrunk to fit the text and button vertically */
+    position: absolute !important;
+    left: 50% !important;
+    top: 50% !important; /* Centers it exactly */
+    transform: translate(-50%, -50%) !important;
+    
+    /* Use flexbox to arrange the grid, text, and button neatly */
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 12px !important; 
 }
 
 /* 2. Force the glowing frame to shrink-wrap the grid */
 .photo-frame {
     height: auto !important;
     aspect-ratio: auto !important; 
-    padding: 8px !important;
-    margin: 0 auto 20px auto !important;
+    padding: 6px !important;
+    margin: 0 !important; /* Removed bottom margin to let flexbox handle spacing */
 }
 
-/* 3. Force the grid layout (Overrides everything) */
+/* 3. The Grid */
 #photoSlideshow {
     display: grid !important;
     grid-template-columns: repeat(5, 1fr) !important; 
-    gap: 6px !important;
+    gap: 4px !important; 
     width: 100% !important;
     height: auto !important;
     background: #08030d !important;
@@ -760,19 +771,35 @@ body::before {
     overflow: hidden !important;
 }
 
-/* 4. Force the images to be perfect squares */
+/* 4. The Photos */
 #photoSlideshow img {
     width: 100% !important;
     height: auto !important;
     aspect-ratio: 1 / 1 !important; 
     object-fit: cover !important;
-    position: relative !important; /* Kills the template's absolute stacking */
-    opacity: 1 !important; /* Forces all to show */
+    position: relative !important; 
+    opacity: 1 !important; 
     border-radius: 4px !important;
-    transform: none !important; /* Kills any template animations */
+    transform: none !important; 
 }
 
-/* Make it 3 columns on mobile phones */
+/* 5. Adjust the text so it's tight */
+.photo-reveal h3 {
+    margin: 5px 0 !important;
+}
+.photo-reveal p {
+    margin-bottom: 5px !important;
+}
+
+/* 6. Make sure the button shows up and looks good */
+.photo-reveal .primary-button {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    margin-top: 5px !important;
+}
+
+/* 7. Keep it 3 columns on mobile phones */
 @media (max-width: 800px) {
     #photoSlideshow {
         grid-template-columns: repeat(3, 1fr) !important;
