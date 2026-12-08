@@ -1414,3 +1414,15 @@ window.addEventListener('load', () => {
         container.appendChild(img);
     }
 });
+// --- REVEAL SHINCHAN ON FIRST CLICK ---
+window.addEventListener('load', () => {
+    const startBtn = document.getElementById('startButton');
+    if (startBtn) {
+        startBtn.addEventListener('click', () => {
+            // Find all Shinchan images and show them
+            document.querySelectorAll('.shinchan-gif').forEach(img => {
+                img.style.setProperty('display', 'block', 'important');
+            });
+        });
+    }
+});

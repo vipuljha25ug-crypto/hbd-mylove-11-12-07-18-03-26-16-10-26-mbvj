@@ -804,29 +804,73 @@ body::before {
     }
 }
 
-/* --- SHRINK FINAL SCREEN TO FIT --- */
+/* --- SHRINK FINAL SCREEN ELEMENTS --- */
+#finalScreen {
+    overflow-y: auto !important; /* Allows scrolling if it ever gets too tall */
+}
+
 .final-content {
-    /* This shrinks the whole block to 70% of its size so it fits! */
-    transform: scale(0.7) !important; 
-    transform-origin: center center !important;
+    max-height: 90vh !important;
+    padding: 10px !important;
     display: flex !important;
     flex-direction: column !important;
-    align-items: center !important;
     justify-content: center !important;
-    width: 100% !important;
-    max-width: 800px !important;
+    align-items: center !important;
+    gap: 10px !important; /* Tightens spacing between all elements */
 }
 
-/* Force the heart to show */
 .final-heart {
-    display: block !important;
-    margin-bottom: 0 !important;
+    font-size: 45px !important; /* Smaller heart */
+    margin: 0 !important;
 }
 
-/* Force the button to show */
+.final-content h1 {
+    font-size: clamp(30px, 5vw, 50px) !important; /* Shrinks the massive name */
+    margin-bottom: 10px !important;
+    line-height: 1.1 !important;
+}
+
+.final-message {
+    font-size: clamp(12px, 1.5vw, 16px) !important; 
+    line-height: 1.4 !important;
+    margin-bottom: 10px !important;
+}
+
+.final-love {
+    font-size: 14px !important;
+    margin-bottom: 10px !important;
+}
+
+.final-credit {
+    margin-bottom: 15px !important;
+}
+
 .outline-button {
-    display: inline-block !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    margin-top: 10px !important;
+    margin-top: 5px !important;
+    padding: 10px 20px !important;
+    font-size: 14px !important;
+}
+/* --- SHINCHAN CORNER GIFS --- */
+.shinchan-gif {
+    position: fixed !important;
+    width: 110px !important; 
+    z-index: 9999 !important; 
+    pointer-events: none !important; /* Lets clicks pass through to buttons */
+    filter: drop-shadow(0px 0px 15px rgba(255, 60, 160, 0.5)) !important;
+    
+    /* Hidden by default until the button is clicked */
+    display: none !important; 
+}
+
+/* Positions */
+.top-left { top: 15px !important; left: 15px !important; }
+.top-right { top: 15px !important; right: 15px !important; }
+.bottom-left { bottom: 15px !important; left: 15px !important; }
+.bottom-right { bottom: 15px !important; right: 15px !important; }
+
+/* Make them smaller on mobile phones */
+@media (max-width: 800px) {
+    .shinchan-gif {
+        width: 60px !important; 
+    }
 }
